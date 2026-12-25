@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cvman71 — Home</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 20px 80px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+    }
+    .intro {
+      color: var(--muted);
+      margin: 0 0 32px;
+      font-size: 1.05rem;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card strong {
+      display: block;
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+    .card span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">cvman71.github.io</span>
+    <h1>안녕하세요, cvman71입니다.</h1>
+    <p class="intro">
+      차량용 SW·솔루션 이슈 관리와 일상의 자동화 도구, 관심 정보를 정리해 두는 개인 공간입니다.
+    </p>
+
+    <div class="grid">
+      <a class="card" href="/daily-briefing/">
+        <strong>Daily Briefing</strong>
+        <span>매일 아침 자동 갱신되는 경제·정치 뉴스 TOP 10 & 관심 종목 5</span>
+      </a>
+
+      <a class="card" href="https://github.com/cvman71" target="_blank" rel="noopener">
+        <strong>GitHub Profile</strong>
+        <span>저장소 및 작업 기록 보기</span>
+      </a>
+    </div>
+
+    <footer>© 2026 cvman71</footer>
+  </main>
+</body>
+</html>
