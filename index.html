@@ -264,4 +264,26 @@
             body: JSON.stringify(data)
           });
           statusEl.textContent = res.ok
-            ? "요청이 서버로 전송되었고 브라우저
+            ? "요청이 서버로 전송되었고 브라우저에도 기록되었습니다."
+            : "서버 전송에 실패했습니다. 'GitHub Issue로 열기'를 이용해 주세요.";
+          return;
+        } catch {
+          statusEl.textContent = "네트워크 오류로 브라우저에만 저장되었습니다. 'GitHub Issue로 열기'를 이용해 주세요.";
+          return;
+        }
+      }
+
+      statusEl.textContent = "브라우저에 임시 저장되었습니다. 중앙 수집이 필요하면 'GitHub Issue로 열기'를 누르거나 Formspree URL을 연결하세요.";
+      form.reset();
+    });
+
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderList();
+      statusEl.textContent = "브라우저에 저장된 요청 기록을 삭제했습니다.";
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
