@@ -1,4 +1,4 @@
-9<!doctype html>
+<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
@@ -12,6 +12,7 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --border: #334155;
+      --ok: #22c55e;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,9 +23,9 @@
       line-height: 1.6;
     }
     .wrap {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 56px 20px 80px;
+      padding: 52px 20px 84px;
     }
     .badge {
       display: inline-block;
@@ -35,19 +36,10 @@
       border-radius: 999px;
       margin-bottom: 14px;
     }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 2rem;
-    }
-    .intro {
-      color: var(--muted);
-      margin: 0 0 32px;
-      font-size: 1.05rem;
-    }
-    .grid {
-      display: grid;
-      gap: 14px;
-    }
+    h1 { margin: 0 0 10px; font-size: 2rem; }
+    h2 { margin: 0 0 12px; font-size: 1.25rem; }
+    .intro { color: var(--muted); margin: 0 0 28px; font-size: 1.03rem; }
+    .grid { display: grid; gap: 14px; margin-bottom: 36px; }
     .card {
       display: block;
       text-decoration: none;
@@ -58,25 +50,65 @@
       padding: 18px 20px;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card strong { display: block; font-size: 1.08rem; margin-bottom: 4px; color: var(--accent); }
+    .card span { color: var(--muted); font-size: 0.92rem; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
     }
-    .card strong {
-      display: block;
-      font-size: 1.08rem;
-      margin-bottom: 4px;
-      color: var(--accent);
+    .desc { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 14px;
     }
-    .card span {
-      color: var(--muted);
+    textarea { min-height: 110px; resize: vertical; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px;
       font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
     }
-    footer {
-      margin-top: 48px;
-      color: var(--muted);
-      font-size: 0.85rem;
+    button.primary {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+      font-weight: 700;
     }
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--ok);
+      min-height: 1.4em;
+    }
+    .req-list { margin-top: 20px; display: grid; gap: 10px; }
+    .req-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.55);
+      font-size: 0.9rem;
+    }
+    .req-meta { color: var(--muted); font-size: 0.82rem; margin-bottom: 4px; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -84,22 +116,152 @@
     <span class="badge">cvman71.github.io</span>
     <h1>안녕하세요, cvman71입니다.</h1>
     <p class="intro">
-      일상의 자동화 도구, 관심 정보를 정리해 두는 개인 공간입니다.
+      차량용 SW·솔루션 이슈 관리와 일상의 자동화 도구, 관심 정보를 정리해 두는 개인 공간입니다.
     </p>
 
     <div class="grid">
       <a class="card" href="/daily-briefing/">
         <strong>Daily Briefing</strong>
-        <span>매일 아침 자동 갱신되는 경제·정치 뉴스 TOP 10 & 관심 종목 5</span>
+        <span>매일 아침 자동 갱신되는 경제·정치 뉴스 TOP 10 &amp; 관심 종목 5</span>
       </a>
-
       <a class="card" href="https://github.com/cvman71" target="_blank" rel="noopener">
         <strong>GitHub Profile</strong>
         <span>저장소 및 작업 기록 보기</span>
       </a>
     </div>
 
+    <section class="panel" id="request-section">
+      <h2>기능 앱 · HTML 페이지 제작 요청</h2>
+      <p class="desc">
+        필요한 계산기, 변환기, 대시보드, 단일 HTML 도구 아이디어를 남겨 주세요.
+        (Formspree URL을 연결하면 실제 제출되고, 미연결 시 브라우저 기록·GitHub Issue 링크로 바로 전달할 수 있습니다.)
+      </p>
+
+      <form id="request-form">
+        <div class="row">
+          <div>
+            <label for="req-type">요청 유형</label>
+            <select id="req-type" name="type">
+              <option value="단일 HTML 도구">단일 HTML 도구 (로컬 실행)</option>
+              <option value="미니 웹앱">미니 웹앱 (필터·차트·저장)</option>
+              <option value="기존 페이지 개선">기존 페이지 기능 추가/수정</option>
+            </select>
+          </div>
+          <div>
+            <label for="req-title">원하는 앱/페이지 이름 *</label>
+            <input id="req-title" name="title" type="text" required placeholder="예: PDF 페이지 회전·병합기" />
+          </div>
+        </div>
+
+        <label for="req-desc">핵심 기능 및 입력/출력 예시 *</label>
+        <textarea id="req-desc" name="description" required placeholder="어떤 파일을 넣고, 어떤 결과(표·다운로드·계산값)를 원하는지 적어 주세요."></textarea>
+
+        <div class="row">
+          <div>
+            <label for="req-contact">회신 연락처/닉네임 (선택)</label>
+            <input id="req-contact" name="contact" type="text" placeholder="예: 이름 또는 @핸들" />
+          </div>
+          <div>
+            <label for="req-privacy">처리 방식 선호</label>
+            <select id="req-privacy" name="privacy">
+              <option value="로컬 처리 우선">외부 전송 없는 로컬 HTML 우선</option>
+              <option value="공개 배포 가능">GitHub Pages 공개 가능</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="submit">요청 접수</button>
+          <a class="btn-link" id="issue-link" href="https://github.com/cvman71/cvman71.github.io/issues/new" target="_blank" rel="noopener">GitHub Issue로 열기</a>
+          <button type="button" id="clear-btn">내 브라우저 기록 지우기</button>
+        </div>
+        <div class="status" id="status-msg" role="status"></div>
+      </form>
+
+      <div class="req-list" id="req-list"></div>
+    </section>
+
     <footer>© 2026 cvman71</footer>
   </main>
-</body>
-</html>
+
+  <script>
+    // 실제 외부 수신이 필요하면 Formspree 엔드포인트로 교체하세요.
+    const FORMSPREE_ENDPOINT = "";
+    const STORAGE_KEY = "cvman71_page_requests_v1";
+
+    const form = document.getElementById("request-form");
+    const statusEl = document.getElementById("status-msg");
+    const listEl = document.getElementById("req-list");
+    const issueLink = document.getElementById("issue-link");
+
+    function loadRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRequests(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 20)));
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function buildIssueUrl(data) {
+      const title = encodeURIComponent(`[요청] ${data.title}`);
+      const body = encodeURIComponent(
+        `유형: ${data.type}\n처리 방식: ${data.privacy}\n요청자: ${data.contact || "미기재"}\n\n내용:\n${data.description}`
+      );
+      return `https://github.com/cvman71/cvman71.github.io/issues/new?title=${title}&body=${body}`;
+    }
+
+    function renderList() {
+      const items = loadRequests();
+      if (!items.length) {
+        listEl.innerHTML = "";
+        return;
+      }
+      listEl.innerHTML = items.map((it) => `
+        <div class="req-item">
+          <div class="req-meta">${escapeHtml(it.type)} · ${escapeHtml(it.privacy)} · ${escapeHtml(it.date)}</div>
+          <div><strong>${escapeHtml(it.title)}</strong></div>
+          <div style="color:var(--muted);margin-top:4px;">${escapeHtml(it.description)}</div>
+        </div>
+      `).join("");
+    }
+
+    form.addEventListener("input", () => {
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      if (data.title) {
+        issueLink.href = buildIssueUrl(data);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const data = {
+        ...Object.fromEntries(fd.entries()),
+        date: new Date().toLocaleDateString("ko-KR")
+      };
+
+      const prev = loadRequests();
+      saveRequests([data, ...prev]);
+      renderList();
+      issueLink.href = buildIssueUrl(data);
+
+      if (FORMSPREE_ENDPOINT) {
+        try {
+          const res = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+          statusEl.textContent = res.ok
+            ? "요청이 서버로 전송되었고 브라우저
